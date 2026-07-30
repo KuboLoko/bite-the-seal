@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bite the Seal</title>
+    <!--
+      GitHub Pages has no server-side routing, so a direct hit or refresh on
+      /en 404s. This is the standard spa-github-pages redirect trick: encode
+      the intended path into a query string, redirect to the site root, and
+      let the inline script in index.html restore it via history.replaceState
+      before React Router mounts. pathSegmentsToKeep = 1 because this site is
+      served from a project subpath (github.io/<repo>/), not the domain root.
+    -->
+    <script>
+      var pathSegmentsToKeep = 1
+      var l = window.location
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') +
+          '/?/' +
+          l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash,
+      )
+    </script>
+  </head>
+  <body></body>
+</html>

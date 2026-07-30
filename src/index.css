@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Fraunces: editorial display serif, carries the brand's personality in headlines. */
+@import "@fontsource-variable/fraunces/standard.css";
+@import "@fontsource-variable/fraunces/standard-italic.css";
+/* Work Sans: warm, clean, highly readable body face with strong PT-PT diacritic support. */
+@import "@fontsource-variable/work-sans";
+
+@theme {
+  /* Warm-dark stage palette: espresso depth, cream clarity, honey-brass light. */
+  --color-void: #14100c;
+  --color-stage: #1b1611;
+  --color-surface: #221b14;
+  --color-surface-raised: #2a2118;
+  --color-line: #3a2f22;
+
+  --color-ink: #f4ecdf;
+  --color-ink-muted: #cabda9;
+  --color-ink-faint: #8f8172;
+
+  --color-brass: #cc9c4f;
+  --color-brass-bright: #e0b869;
+  --color-brass-dim: #8a6a3c;
+
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, serif;
+  --font-body: "Work Sans Variable", "Work Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --container-content: 72rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 480;
+    letter-spacing: -0.01em;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-bright);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
