@@ -67,6 +67,10 @@ export interface Copy {
     emptyTitle: string
     emptyDescription: string
     alts: Record<string, string>
+    closeLabel: string
+    prevLabel: string
+    nextLabel: string
+    counterLabel: (current: number, total: number) => string
   }
   videos: {
     eyebrow: string
